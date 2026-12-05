@@ -4,7 +4,7 @@
 
 CASE = "bottom";            // "bottom" | "top"
 
-pcb_x = 50; pcb_y = 30; pcb_h = 8;      // max component height above PCB
+pcb_x = 60; pcb_y = 40; pcb_h = 9;   // all-in-one PCB (ESP32 MINI module onboard)      // max component height above PCB
 wall  = 2;                               // wall thickness
 lip   = 1.2;                             // lid lip height
 gland_d = 11;                            // cable gland hole diameter (PG7)
