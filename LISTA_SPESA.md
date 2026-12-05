@@ -57,3 +57,20 @@ Sito: jlcpcb.com — carica Gerber (da EasyEDA, board 60×40 mm 2-layer 1.6 mm) 
 2. **LCSC**: componenti da BOM_PCBA.csv (qty con scorta).
 3. **JLCPCB**: Gerber + BOM_PCBA.csv + POS.csv, qty 5, PCBA economic; U1 hand-solder se lo saldi tu.
 4. Stampa case 3D, assembla, flash ESPHome, test a banco (senza OPi): J2 a vuoto deve dare 0V/5V comandando GPIO4; J3 deve chiudere il contatto con GPIO5.
+
+---
+
+## Variante MINIMA (1–2 cavi, 1 modulo powerctl, spesa contenuta)
+
+Perché costa poco a pezzo: LCSC Cable/JLCPCB sono produzione di massa senza brand — il costo è quasi solo materiale + setup ammortizzato. A qty 1–2 il setup pesa, ma il totale resta basso.
+
+| Ordine | Pezzo | Qty | Prezzo realistico |
+|---|---|---|---|
+| LCSC Cables | cavo custom 5V/6A (come spec, housing heat-shrink) | **2** | ~15–25 €/pz (setup incluso) + spedizione → **~40–60 €** |
+| LCSC | componenti per 1 PCB (BOM_PCBA.csv, senza scorta extra) | 1 set | ~5–10 € + spedizione (~10–15 €) |
+| JLCPCB | **solo PCB** 60×40 mm, no assemblaggio (saldatura a mano tua: ESP32-C3 castellato + SMD semplici) | 5 (minimo d'ordine; 4 restano di scorta) | ~2–5 € + spedizione (~10–15 €) |
+| Casa | case 3D (PETG) + 2× PG7 | 1 | ~1 € filamento + ~1 € ghiere |
+
+**Totale minimo: ~60–90 €** per 2 cavi + 5 PCB (1 usato + 4 scorta) + componenti. Se fai anche PCBA a 1 pz il minimo JLCPCB non lo permette quasi mai: meglio PCB-only + saldatura a mano (ESP32-C3 con piedini sotto si salda bene a mano).
+
+**Taglio estremo (~40–60 €):** 1 solo cavo (~20–25 € + sped), componenti minimi, 5 PCB. Il secondo cavo resta optional come ricambio.
