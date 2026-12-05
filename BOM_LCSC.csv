@@ -1,0 +1,22 @@
+Designator,Qty,Description,Footprint,LCSC Part # / ricerca,Note
+--- CAVO DIY (x2 cavi) ---,,, ,, ,
+CABLE-CONN-SATA,2,Connettore SATA power 15 pin MASCHIO (crimp),,search: "SATA power 15 pin male connector",solo pin 5V/GND peuplati
+CABLE-CONN-USBC,2,USB-C maschio plug con breakout PCB,,search: "USB C male plug breakout 24pin",VBUS/GND/CC
+CABLE-WIRE-20,1,"Filo 20 AWG rosso+nero, 1 m",,search: "20AWG wire silicone",2 conduttori per polo? no: 18AWG singolo o 2x20AWG
+CABLE-WIRE-28,1,Filo 28 AWG per CC,0.5 m,,search: "28AWG wire",
+PTC1,2,PTC resettabile 2920 Ihold 6A Itrip~12A Vmax>=16V,2920 SMD,search: "2920L600/16MR" o "PTC 6A 2920 16V",in serie su VBUS
+R-CC,4,Resistenza 56k 1% 0603,0603,search: "56k 1% 0603",2 per cavo su CC1/CC2
+HS-1,1,Guaina termorestringente dual-wall assortita,,search: "adhesive lined heat shrink assortment",
+--- PCB POWERCTL (x1, +scorta) ---,,, ,, ,
+U1,1,Modulo ESP32-C3-MINI-1-N4 (castellated),ESP32-C3-MINI-1,search: "ESP32-C3-MINI-1-N4",saldato lato bottom; opzione ESP32-S3-MINI-1
+Q1,2,P-MOSFET Vds<=-30V Rds<=15mOhm Id>=10A,SOT-223,search: "AO4435" oppure "AOD4184",1+scorta
+Q2,2,N-MOSFET 2N7002,SOT-23,search: "2N7002 SOT-23",1+scorta
+U2,2,Optocoupler PC817 SMD,DIP-4 SMD,search: "PC817 SMD" o "EL817",1+scorta
+R1,2,Resistenza 100k 1%,0603,search: "100k 1% 0603",
+R2,2,Resistenza 1k 1%,0603,search: "1k 1% 0603",
+R3,2,Resistenza 1k 1%,0603,search: "1k 1% 0603",
+C1,2,Condensatore 100nF 50V,0603,search: "100nF 50V 0603 X7R",
+C2,2,Condensatore 10uF >=10V X5R,0805,search: "10uF 10V X5R 0805",
+J1,3,Morsetto a vite 2 poli 5.08 mm 300V 10A,through-hole,search: "KF301-5.08-2P",J1 J2 J3
+--- CASE ---,,, ,, ,
+PG7,2,Pressacavo PG7,through-hole,search: "PG7 cable gland",

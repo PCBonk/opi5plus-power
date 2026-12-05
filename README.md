@@ -124,5 +124,6 @@ opi5plus-5v6a-fusibile/        # progetto cavo + modulo (spec EN)
     ├── README.md / schema-esp32c3-powerctl.svg / BOM.csv
     ├── enclosure.scad         # case 3D
     └── pcb/                   # schematic.svg + layout.svg (JLCPCB)
-LISTA_SPESA.md
+LISTA_SPESA.md                 # lista spesa (3 varianti)
+BOM_LCSC.csv                   # BOM pronto per ordine su LCSC (cavo DIY x2 + PCB)
 ```
