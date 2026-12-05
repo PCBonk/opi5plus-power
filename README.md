@@ -16,6 +16,7 @@ opi5plus-5v6a-fusibile/        # cavo custom 5V/6A + modulo power/reset
 ├── render_cavo_opi5plus.png   # render cavo (generato)
 ├── render_powerctl.png        # render modulo powerctl (generato)
 ├── render_*.py                # script che generano i render
+├── OVERMOLD_ALTERNATIVE.md   # overmold vs alternative per housing PTC
 ├── docs/                      # screenshot dal manuale utente ufficiale OPi5+
 └── esp32c3-powerctl/          # modulo ESP32-C3 power/reset remoto
     ├── README.md              # design, schema, firmware ESPHome, note
