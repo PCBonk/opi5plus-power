@@ -107,7 +107,7 @@ Dalla user manual (585 pp) — perché il 40 pin **non ha pin RESET** e l'unico 
 
 ## 5. Lista della spesa, problemi noti, build
 
-- **Lista della spesa**: [`LISTA_SPESA.md`](LISTA_SPESA.md) (~100–180 € totali; MCU e 3D printer già tuoi)
+- **Lista della spesa e workflow ordini** (LCSC Cables cavo / LCSC componenti / JLCPCB PCBA): [`LISTA_SPESA.md`](LISTA_SPESA.md) (~100–180 € totali)
 - **Problemi noti e mitigazioni**: tabella in `opi5plus-5v6a-fusibile/README.md` §9b (PTC 6A→8A, default MOSFET, K2 escluso dal path, pin 12V vuoti, VIN 5V-tollerant...)
 - **Alternative housing PTC**: `opi5plus-5v6a-fusibile/OVERMOLD_ALTERNATIVE.md`
 - **Rigenerare i render**: `cd opi5plus-5v6a-fusibile && python3 render_topologia.py . && python3 render_cavo_opi5plus.py . && python3 render_powerctl.py .`

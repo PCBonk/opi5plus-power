@@ -1,0 +1,13 @@
+Designator,Qty,Footprint,LCSC Part #,Description,Note
+U1,1,ESP32-C3-MINI-1-N4 castellated module (13.2x19mm),"C3059540 (search: ESP32-C3-MINI-1)","ESP32-C3-MINI-1-N4 WiFi/BT module, saldato lato bottom su pad castellate",coordinate pad da datasheet Espressif
+Q1,1,SOT-223 / DPAK,"search: AO4435 / AOD4184",P-MOSFET Vds<=-30V Rds<=15mOhm Id>=10A
+Q2,1,SOT-23,"search: 2N7002",N-MOSFET small signal
+U2,1,DIP-4 SMD,"search: PC817 / EL817 SMD",optocoupler CTR>=100% isolation 2500V
+R1,1,0603,"search: 100k 1% 0603",resistor 100k 1%
+R2,1,0603,"search: 1k 1% 0603",resistor 1k 1%
+R3,1,0603,"search: 1k 1% 0603",resistor 1k 1%
+C1,1,0603,"search: 100nF 50V 0603",cap 100nF
+C2,1,0805,"search: 10uF 10V X5R 0805",cap 10uF >=10V
+J1,1,Screw terminal 2P 5.08mm,"search: KF301-5.08-2P",morsetto +5V_PSU / GND in
+J2,1,Screw terminal 2P 5.08mm,"search: KF301-5.08-2P",morsetto +5V_OPI / GND out
+J3,1,Screw terminal 2P 5.08mm,"search: KF301-5.08-2P",morsetto PWRKEY OPi
