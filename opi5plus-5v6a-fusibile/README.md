@@ -73,8 +73,27 @@ ATX PSU ── SATA power M ──[cable 40 cm]──[PTC 6A in overmold]── 
 
 ## 9. Renders (illustrative only — dimensions are in the SVG drawing / order notes)
 
+![Cable render](render_cavo_opi5plus.png)
+![Power/reset module render](render_powerctl.png)
+![System topology](../README.md#opi5plus-power) — see top-level README for `render_topologia.png`
+
 - `render_cavo_opi5plus.png` — cable render (regenerate with `python3 render_cavo_opi5plus.py .`)
 - `render_powerctl.png` — ESP32-C3 power/reset module render (regenerate with `python3 render_powerctl.py .`)
+- `render_topologia.png` — full system topology render (regenerate with `python3 render_topologia.py .`)
+
+## 9b. Known issues / potential problems and mitigations
+
+| # | Problema | Mitigazione |
+|---|---|---|
+| 1 | **PTC 6A può scattare a skeleton** — Ihold è garantito a 23°C; a 5,5–6A sustained con cavo in overmold caldo può trippare | Valutare PTC 2920L800/16MR (Ihold 8A, Itrip ~16A): la board assorbe max ~5A, resta protetta da corto. In alternativa 6A ma con overmold ventilato |
+| 2 | Caduta di tensione sul cavo a 6A | 2x20AWG su 40 cm → ΔV < 0,15V; testare ≥ 4,85V lato USB-C a 6A (già in spec di collaudo) |
+| 3 | Boot di default del MOSFET: GPIO4 a boot è input con pull-down → pull-up 100k tiene Q1 OFF → OPi spenta finché l'ESP32 non setta GPIO4 | Intenzionale (sicuro). Per auto-on: `restore_mode: RESTORE_DEFAULT_ON` in ESPHome |
+| 4 | Taglio 5V con dischi in scrittura → rischio fs corruption | Sequenza watchdog: prima soft reset (tasto power), hard cut solo come ultima ratio; ext4 journal mitiga |
+| 5 | K2 inline aggiunge resistenza e può far calare la tensione sotto carico | K2 solo per misura, non nel power path definitivo |
+| 6 | Pin 12V del SATA power: se peuplati per errore bruciano la board | Pin 12V/3.3V lasciati vuoti + test "no continuità verso 12V" in collaudo 100% |
+| 7 | LCSC deve montare il PTC dentro l'overmold (saldatura diretta) — fattibilità da confermare | Scrivere in ordine_note; in caso di PCB mini dentro overmold, aggiornare BOM |
+| 8 | ESP32-C3 SuperMini: VIN deve tollerare 5V (LDO onboard) | Scegliere la variante con regolatore 5V-tollerant (ME6211); non alimentare VDD pin a 5V |
+| 9 | Ground loop se si aggiungono altre sorgenti | Una sola massa: PSU comune; mai due alimentatori sulla OPi |
 
 ## 10. Remote power/reset add-on (ESP32-C3)
 
