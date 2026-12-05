@@ -74,3 +74,41 @@ Perché costa poco a pezzo: LCSC Cable/JLCPCB sono produzione di massa senza bra
 **Totale minimo: ~60–90 €** per 2 cavi + 5 PCB (1 usato + 4 scorta) + componenti. Se fai anche PCBA a 1 pz il minimo JLCPCB non lo permette quasi mai: meglio PCB-only + saldatura a mano (ESP32-C3 con piedini sotto si salda bene a mano).
 
 **Taglio estremo (~40–60 €):** 1 solo cavo (~20–25 € + sped), componenti minimi, 5 PCB. Il secondo cavo resta optional come ricambio.
+
+---
+
+## Versione ECONOMICA (DIY, spedizioni escluse) — totals ~15–25 €
+
+Idea: niente ordine su lcsccable.com (a qty 2 il setup costa più del materiale). Il cavo lo assembli tu: stessi componenti, stessa spec elettrica, zero setup fee.
+
+### BOM cavo DIY (per 1 cavo) — compro su LCSC/AliExpress
+
+| Pezzo | Qty | Prezzo ~ |
+|---|---|---|
+| Connettore SATA power 15 pin MASCHIO (crimp o saldabile) | 1 | 0,30 € |
+| Connettore USB-C maschio (plug con PCB breakout, o a saldare fili) | 1 | 0,40–0,80 € |
+| Filo 20 AWG (rosso VBUS + nero GND) + 28 AWG (CC) | 0,5 m | 0,50 € |
+| PTC 2920L600/16MR (6A hold) | 1 | 0,30 € |
+| Resistenza 56k 0603/0805 | 2 | 0,02 € |
+| Guaina termorestringente dual-wall + stagno | 1 set | 0,30 € |
+| **Totale per cavo** | | **~2–3 €** → **2 cavi ≈ 5–6 €** |
+
+Assemblaggio: salda PTC in serie su VBUS a metà cavo, copri con termorestringente dual-wall; 5V su pin 7-8-9 SATA, GND su 4-5-6-10-12 (12V/3.3V **vuoti**); lato USB-C: VBUS A4/A9/B4/B9, GND A1/A12/B1/B12, CC→56k→VBUS. Test: continuità + no-contatto 12V + 5V/3A a carico fittizio.
+
+### PCB + componenti (1 modulo powerctl)
+
+| Pezzo | Qty | Prezzo ~ (no spedizione) |
+|---|---|---|
+| 5 PCB 60×40 mm da JLCPCB (solo PCB, no assembly — saldi tu) | 5 | ~2–5 € |
+| Set componenti 1× da BOM_PCBA.csv (ESP32-C3-MINI-1, AO4435, 2N7002, PC817, R, C, 3× KF301) | 1 | ~5–10 € |
+| Case 3D + 2× PG7 | 1 | ~1–2 € |
+
+### Totale economico (spedizioni a parte)
+
+- 2 cavi DIY: **~5–6 €**
+- 5 PCB: **~2–5 €**
+- componenti: **~5–10 €**
+- case + ghiere: **~1–2 €**
+- **TOTALE: ~13–23 €** (spedizioni LCSC/JLCPCB a parte, unico ordine componenti su LCSC donde possibile)
+
+Se un giorno passi a qty 10+, allora conviene l'ordine factory su LCSC Cables (~8–15 €/pz).
