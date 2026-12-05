@@ -68,6 +68,13 @@ interval:
 
 See `BOM.csv`. Key parts: ESP32-C3 SuperMini, AO4435/AOD4184 P-MOSFET, 2N7002, PC817, 100k + 2×1k, 10 µF + 100 nF.
 
+## DIY build: 3D-printed case + PCB from fab + MCU you already own
+
+- **Case**: `enclosure.scad` (OpenSCAD, parametric clamshell 50x30 mm board, PG7 glands, snap-fit lid).
+  Render STL: `openscad -D CASE='"bottom"' -o bottom.stl enclosure.scad` and same for `"top"`. Print in PETG.
+- **PCB**: `pcb/schematic.svg` + `pcb/layout.svg` — 50x30 mm, 2 layer, 1.6 mm; order at JLCPCB qty 5 (~5 USD). Recreate in EasyEDA from the SVGs, or import the SVG as board outline/silkscreen.
+- **MCU alternatives** (you already have several): any MCU with **≥2 free GPIO + WiFi (or add ESP-01) + 5V-tolerant VIN or onboard 3.3V LDO**. Works with: ESP32-C3 SuperMini, ESP32-WROOM module, ESP8266-12F (needs 3.3V LDO, not 5V on VCC), Raspberry Pi Pico W (RP2040), STM32 + ESP-01... Keep GPIO4=power-switch, GPIO5=power-key opto mapping (rename in firmware as needed).
+
 ## Safety notes
 
 - The P-MOSFET switches only the OPi's 5V: the PSU and the 2× 12TB HDDs + SSD stay powered (their 12V/5V never interrupted).
