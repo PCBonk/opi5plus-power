@@ -1,22 +1,20 @@
-Designator,Qty,Description,Footprint,LCSC Part # / ricerca,Note
---- CAVO DIY (x2 cavi) ---,,, ,, ,
-CABLE-CONN-SATA,2,Connettore SATA power 15 pin MASCHIO (crimp),,search: "SATA power 15 pin male connector",solo pin 5V/GND peuplati
-CABLE-CONN-USBC,2,USB-C maschio plug con breakout PCB,,search: "USB C male plug breakout 24pin",VBUS/GND/CC
-CABLE-WIRE-20,1,"Filo 20 AWG rosso+nero, 1 m",,search: "20AWG wire silicone",2 conduttori per polo? no: 18AWG singolo o 2x20AWG
-CABLE-WIRE-28,1,Filo 28 AWG per CC,0.5 m,,search: "28AWG wire",
-PTC1,2,PTC resettabile 2920 Ihold 6A Itrip~12A Vmax>=16V,2920 SMD,search: "2920L600/16MR" o "PTC 6A 2920 16V",in serie su VBUS
-R-CC,4,Resistenza 56k 1% 0603,0603,search: "56k 1% 0603",2 per cavo su CC1/CC2
-HS-1,1,Guaina termorestringente dual-wall assortita,,search: "adhesive lined heat shrink assortment",
---- PCB POWERCTL (x1, +scorta) ---,,, ,, ,
-U1,1,Modulo ESP32-C3-MINI-1-N4 (castellated),ESP32-C3-MINI-1,search: "ESP32-C3-MINI-1-N4",saldato lato bottom; opzione ESP32-S3-MINI-1
-Q1,2,P-MOSFET Vds<=-30V Rds<=15mOhm Id>=10A,SOT-223,search: "AO4435" oppure "AOD4184",1+scorta
-Q2,2,N-MOSFET 2N7002,SOT-23,search: "2N7002 SOT-23",1+scorta
-U2,2,Optocoupler PC817 SMD,DIP-4 SMD,search: "PC817 SMD" o "EL817",1+scorta
-R1,2,Resistenza 100k 1%,0603,search: "100k 1% 0603",
-R2,2,Resistenza 1k 1%,0603,search: "1k 1% 0603",
-R3,2,Resistenza 1k 1%,0603,search: "1k 1% 0603",
-C1,2,Condensatore 100nF 50V,0603,search: "100nF 50V 0603 X7R",
-C2,2,Condensatore 10uF >=10V X5R,0805,search: "10uF 10V X5R 0805",
-J1,3,Morsetto a vite 2 poli 5.08 mm 300V 10A,through-hole,search: "KF301-5.08-2P",J1 J2 J3
---- CASE ---,,, ,, ,
-PG7,2,Pressacavo PG7,through-hole,search: "PG7 cable gland",
+Designator,Qty,Description,LCSC Part #,Stock (check 2026-12-06),Prezzo ~,Note
+--- CAVO DIY (x2 cavi) ---,,,,,,
+CABLE-CONN-SATA,2,Connettore SATA power 15 pin MASCHIO,candidato C19188863 (SOFNG PCIE-67C32H - VERIFICARE sia SATA 15p),~disp.,$0.31,"verificare pinout 15p SATA; cercare 'SATA power male 15 pin' su LCSC"
+CABLE-CONN-USBC,2,USB-C maschio 24 pin (saldabile),C2840398 (XUNPU TYPEC-952-ACP24),4.573,$0.41,ok
+CABLE-WIRE,1,"Filo 18AWG rosso+nero 1m + 28AWG",ricerca '18AWG silicone wire',,~$0.5/m,2 poli: 18AWG singolo oppure 2x20AWG
+PTC1,2,PTC 2920 Ihold 6A Vmax>=16V,ricerca '2920L600 16V PTC' (Littelfuse 2920L600/16MR),,~$0.10-0.30,in serie su VBUS
+R-CC,4,56k 1% 0603,C23206 (UNI-ROYAL 0603WAF5602T5E),disp.,~$0.003,2 per cavo su CC1/CC2
+HS-1,1,Termorestringente dual-wall assortito,ricerca 'adhesive heat shrink kit',,,kit
+--- PCB POWERCTL (x1 + scorta) ---,,,,,,
+U1,1,ESP32-C3-MINI-1-N4 (castellated),C2838502 (verificare; datasheet C5224444),~350 (findchips),$1.60-2.28,opzione ESP32-S3-MINI-1
+Q1,2,P-MOSFET AO4435 SOT-223,C4748736 (HXY AO4435-HXY),1.835,$0.053,min 5
+Q2,2,2N7002 SOT-23,C3008370 (UMW),14.650,$0.009,ok
+U2,2,PC817A SMD,DIP-4,C22466619 (GOODWORK PC817A),4.060,$0.021,ok
+R1,2,100k 1% 0603,ricerca '100k 0603 1%',,~$0.003,
+R2,3,1k 1% 0603,ricerca '1k 0603 1%',,~$0.003,
+C1,2,100nF 50V 0603,ricerca '100nF 50V 0603 X7R',,~$0.005,
+C2,2,10uF 16V X5R 0805,ricerca '10uF 16V X5R 0805',~disp.,~$0.02-0.05,
+J1-J3,3,Morsetto vite 2P 5.08mm,C474882 (Kefa KF301-5.0-3P; usare variante 2P),21.720,$0.071,ok
+--- CASE ---,,,,,,
+PG7,2,Pressacavo PG7,ricerca 'PG7 cable gland',,~$0.30,
