@@ -1,20 +1,17 @@
-Designator,Qty,Description,LCSC Part #,Stock (check 2026-12-06),Prezzo ~,Note
---- CAVO DIY (x2 cavi) ---,,,,,,
-CABLE-CONN-SATA,2,Connettore SATA power 15 pin MASCHIO,candidato C19188863 (SOFNG PCIE-67C32H - VERIFICARE sia SATA 15p),~disp.,$0.31,"verificare pinout 15p SATA; cercare 'SATA power male 15 pin' su LCSC"
-CABLE-CONN-USBC,2,USB-C maschio 24 pin (saldabile),C2840398 (XUNPU TYPEC-952-ACP24),4.573,$0.41,ok
-CABLE-WIRE,1,"Filo 18AWG rosso+nero 1m + 28AWG",ricerca '18AWG silicone wire',,~$0.5/m,2 poli: 18AWG singolo oppure 2x20AWG
-PTC1,2,PTC 2920 Ihold 6A Vmax>=16V,ricerca '2920L600 16V PTC' (Littelfuse 2920L600/16MR),,~$0.10-0.30,in serie su VBUS
-R-CC,4,56k 1% 0603,C23206 (UNI-ROYAL 0603WAF5602T5E),disp.,~$0.003,2 per cavo su CC1/CC2
-HS-1,1,Termorestringente dual-wall assortito,ricerca 'adhesive heat shrink kit',,,kit
---- PCB POWERCTL (x1 + scorta) ---,,,,,,
-U1,1,ESP32-C3-MINI-1-N4 (castellated),C2838502 (verificare; datasheet C5224444),~350 (findchips),$1.60-2.28,opzione ESP32-S3-MINI-1
-Q1,2,P-MOSFET AO4435 SOT-223,C4748736 (HXY AO4435-HXY),1.835,$0.053,min 5
-Q2,2,2N7002 SOT-23,C3008370 (UMW),14.650,$0.009,ok
-U2,2,PC817A SMD,DIP-4,C22466619 (GOODWORK PC817A),4.060,$0.021,ok
-R1,2,100k 1% 0603,ricerca '100k 0603 1%',,~$0.003,
-R2,3,1k 1% 0603,ricerca '1k 0603 1%',,~$0.003,
-C1,2,100nF 50V 0603,ricerca '100nF 50V 0603 X7R',,~$0.005,
-C2,2,10uF 16V X5R 0805,ricerca '10uF 16V X5R 0805',~disp.,~$0.02-0.05,
-J1-J3,3,Morsetto vite 2P 5.08mm,C474882 (Kefa KF301-5.0-3P; usare variante 2P),21.720,$0.071,ok
---- CASE ---,,,,,,
-PG7,2,Pressacavo PG7,ricerca 'PG7 cable gland',,~$0.30,
+Comment,Designator,Footprint,LCSC Part Number,Manufacturer Part Number,Manufacturer,Qty per unit,Qty ordine,Note
+USB-C maschio 24P (plug) 5A,P1 (cavo),SMD plug verticale,C2840398,TYPEC-952-ACP24,XUNPU,1,3,"2 cavi + 1 scorta; usare VBUS A4/A9/B4/B9, GND A1/A12/B1/B12, CC solo A5"
+PTC 6A hold 16V 2920,F1 (cavo),2920 (7.4x5.1mm),C3762635,2920L600/16MR,Littelfuse,1,3,"in serie su VBUS; stock basso (~280), prezzo ~1.18$"
+56k 1% 0603,R-CC (cavo),0603,C23206,0603WAF5602T5E,UNI-ROYAL,1,10,UNA sola per cavo: da VBUS a CC (A5). B5 (VCONN) lasciato scollegato
+ESP32-C3-WROOM-02-N4,U1,"ESP32-C3-WROOM-02 (18x20mm, pad castellati)",C2934560,ESP32-C3-WROOM-02-N4,Espressif,1,2,"alimentazione 3.0-3.6V (da U3, NON 5V). Pad sul bordo: saldabile a saldatore; GND centrale dal foro sul retro"
+Regolatore LDO 3.3V 1A,U3,SOT-223,C6186,AMS1117-3.3,Advanced Monolithic Systems,1,2,5V_PSU -> 3V3 per U1
+Fotoaccoppiatore PC817C SMD,U2,SMD-4 (2.54mm),C3025164,PC817C,GOODWORK,1,2,LED da GPIO5 via R3; C-E su J3 (PWRKEY)
+P-MOSFET 30V 12A,Q1,SOP-8,C5122006,AO4435,TECH PUBLIC,1,2,"SOP-8, high-side su 5V OPi"
+N-MOSFET 2N7002,Q2,SOT-23,C8545,2N7002,JSCJ,1,2,
+100k 1% 0603,"R1,R6",0603,C25803,0603WAF1003T5E,UNI-ROYAL,2,10,R1 pull-up gate Q1; R6 pull-down gate Q2
+1k 1% 0603,"R2,R3",0603,C21190,0603WAF1001T5E,UNI-ROYAL,2,10,R2 GPIO4->Q2; R3 GPIO5->LED U2
+10k 1% 0603,"R4,R5,R7,R8",0603,C25804,0603WAF1002T5E,UNI-ROYAL,4,10,"pull-up a 3V3: R4 EN, R5 GPIO9, R7 GPIO8, R8 GPIO2 (strapping)"
+100nF 50V X7R 0603,"C1,C6",0603,C1591,CL10B104KB8NNNC,Samsung,2,10,C1 3V3 su pin 1 di U1; C6 su 5V_PSU
+10uF 25V X5R 0805,"C2,C3,C4,C7",0805,C15850,CL21A106KAYNNNE,Samsung,4,10,C2 su 5V_OPI; C3 ingresso LDO; C4 uscita LDO; C7 bulk 3V3 vicino a U1
+1uF 50V X5R 0603,C5,0603,C15849,CL10A105KB8NNNC,Samsung,1,10,RC su EN (con R4)
+Morsetto a vite 2P 5.0mm,"J1,J2,J3",THT passo 5.0mm,C474881,KF301-5.0-2P,Cixi Kefa Elec,3,10,17A; min ordine 5 (multipli di 5)
+Pin header 1x40 2.54mm,J4,THT 2.54mm,C2337,2.54-1*40P,BOOMELE,1,1,"tagliarne 6 pin: J4 UART/BOOT (3V3,GND,TX,RX,IO9,EN)"

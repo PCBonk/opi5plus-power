@@ -1,6 +1,8 @@
 # Lista della spesa e ordini — progetto opi5plus-power
 
-**Soluzione scelta:** PCB all-in-one (modulo ESP32-C3-MINI-1 con pad castellate sotto, saldabile a mano) assemblato via **JLCPCB PCBA**; componenti sciolti da **LCSC**; cavo custom da **LCSC Cables**; case 3D-printato in casa.
+**Soluzione scelta (2026-12-06):** versione **ECONOMICA** in fondo a questo file: 2 cavi DIY + PCB powerctl **solo PCB da JLCPCB** (Gerber: `opi5plus-5v6a-fusibile/esp32c3-powerctl/kicad/output/powerctl-gerber-JLCPCB.zip`) con **assemblaggio a mano**; tutti i componenti da LCSC con `BOM_LCSC.csv`; case 3D-printato.
+
+> Le sezioni "Ordine 1–3" qui sotto sono la variante originale (cavo da LCSC Cables + PCBA JLCPCB) e restano solo come riferimento: per la PCB vale `BOM_LCSC.csv` (modulo **ESP32-C3-WROOM-02**, non più MINI-1; niente POS/PCBA).
 
 ## Ordine 1 — LCSC Cables (cavo custom 5V/6A)
 
@@ -89,18 +91,18 @@ Idea: niente ordine su lcsccable.com (a qty 2 il setup costa più del materiale)
 | Connettore USB-C maschio (plug con PCB breakout, o a saldare fili) | 1 | 0,40–0,80 € |
 | Filo 20 AWG (rosso VBUS + nero GND) + 28 AWG (CC) | 0,5 m | 0,50 € |
 | PTC 2920L600/16MR (6A hold) | 1 | 0,30 € |
-| Resistenza 56k 0603/0805 | 2 | 0,02 € |
+| Resistenza 56k 0603 (una sola, VBUS→CC su A5) | 1 | 0,02 € |
 | Guaina termorestringente dual-wall + stagno | 1 set | 0,30 € |
 | **Totale per cavo** | | **~2–3 €** → **2 cavi ≈ 5–6 €** |
 
-Assemblaggio: salda PTC in serie su VBUS a metà cavo, copri con termorestringente dual-wall; 5V su pin 7-8-9 SATA, GND su 4-5-6-10-12 (12V/3.3V **vuoti**); lato USB-C: VBUS A4/A9/B4/B9, GND A1/A12/B1/B12, CC→56k→VBUS. Test: continuità + no-contatto 12V + 5V/3A a carico fittizio.
+Assemblaggio: salda PTC in serie su VBUS a metà cavo, copri con termorestringente dual-wall; 5V su pin 7-8-9 SATA, GND su 4-5-6-10-12 (12V/3.3V **vuoti**); lato USB-C: VBUS A4/A9/B4/B9, GND A1/A12/B1/B12, CC (A5)→56k→VBUS, B5 scollegato. Test: continuità + no-contatto 12V + 5V/3A a carico fittizio.
 
 ### PCB + componenti (1 modulo powerctl)
 
 | Pezzo | Qty | Prezzo ~ (no spedizione) |
 |---|---|---|
 | 5 PCB 60×40 mm da JLCPCB (solo PCB, no assembly — saldi tu) | 5 | ~2–5 € |
-| Set componenti 1× da BOM_PCBA.csv (ESP32-C3-MINI-1, AO4435, 2N7002, PC817, R, C, 3× KF301) | 1 | ~5–10 € |
+| Set componenti 1× da `BOM_LCSC.csv` (ESP32-C3-WROOM-02, AMS1117, AO4435, 2N7002, PC817, R, C, 3× KF301, header) | 1 | ~6–10 € |
 | Case 3D + 2× PG7 | 1 | ~1–2 € |
 
 ### Totale economico (spedizioni a parte)

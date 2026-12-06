@@ -52,11 +52,9 @@ File d'ordine: `opi5plus-5v6a-fusibile/{schema-cablaggio.svg, BOM.csv, ordine_no
 
 ![Schema modulo powerctl](opi5plus-5v6a-fusibile/esp32c3-powerctl/schema-esp32c3-powerctl.svg)
 
-**PCB (50×30 mm, 2 layer, JLCPCB):** schema e layout in `esp32c3-powerctl/pcb/`:
+**PCB (60×40 mm, 2 layer, solo PCB da JLCPCB + montaggio a mano):** progetto KiCad completo in `esp32c3-powerctl/kicad/` (Gerber pronti, schema PDF, disegno di montaggio, istruzioni in `kicad/README.md`).
 
-![Schema PCB](opi5plus-5v6a-fusibile/esp32c3-powerctl/pcb/schematic.svg)
-
-![Layout PCB](opi5plus-5v6a-fusibile/esp32c3-powerctl/pcb/layout.svg)
+![Render PCB top](opi5plus-5v6a-fusibile/esp32c3-powerctl/kicad/output/powerctl-render-top.png)
 
 **Case 3D-printabile:** `esp32c3-powerctl/enclosure.scad` (OpenSCAD → STL, clamshell con PG7 e snap-fit).
 
@@ -64,9 +62,9 @@ File d'ordine: `opi5plus-5v6a-fusibile/{schema-cablaggio.svg, BOM.csv, ordine_no
 
 | Da | A | Segnale |
 |---|---|---|
-| PSU SATA power | J2 del modulo | +5V_PSU (sempre on) + GND |
-| J3 del modulo | cavo custom END 1 | +5V_OPI (switchato) + GND |
-| J4 del modulo | pad tasto power OPi5+ | PWRKEY (via opto) |
+| PSU SATA power | J1 del modulo | +5V_PSU (sempre on) + GND |
+| J2 del modulo | cavo custom END 1 | +5V_OPI (switchato) + GND |
+| J3 del modulo | pad tasto power OPi5+ | PWRKEY (via opto) |
 | PSU SATA power | dischi | +5V/+12V diretti (mai interrotti) |
 
 ### MCU (quello che hai già)
@@ -121,9 +119,9 @@ opi5plus-5v6a-fusibile/        # progetto cavo + modulo (spec EN)
 ├── render_topologia.png / render_cavo_opi5plus.png / render_powerctl.png (+ .py)
 ├── docs/                      # screenshot manuale OPi5+
 └── esp32c3-powerctl/
-    ├── README.md / schema-esp32c3-powerctl.svg / BOM.csv
+    ├── README.md / schema-esp32c3-powerctl.svg
     ├── enclosure.scad         # case 3D
-    └── pcb/                   # schematic.svg + layout.svg (JLCPCB)
+    └── kicad/                 # progetto KiCad + output/ (Gerber JLCPCB, schema PDF, montaggio, BOM)
 LISTA_SPESA.md                 # lista spesa (3 varianti)
 BOM_LCSC.csv                   # BOM pronto per ordine su LCSC (cavo DIY x2 + PCB)
 ```
